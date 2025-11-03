@@ -1,0 +1,49 @@
+# This file is used by the Thunderstore CLI to build and publish your mod to Thunderstore. https://github.com/thunderstore-io/thunderstore-cli
+
+[config]
+schemaVersion = "0.0.1"
+
+[package]
+namespace = "art0007i" # TODO: Change this to the team you're uploading the mod to on Thunderstore
+name = "BrandingEditor" # Change this to your mod's name, no spaces or special characters, max 128 characters
+description = "Customize Resonite's splash screen and app icon." # TODO: Change this to your mod's description, max 250 characters
+websiteUrl = "https://github.com/art0007i/BrandingEditor" # TODO: Change this to your mod's website/repository, or leave blank
+containsNsfwContent = false
+
+# List any dependencies your mod has here, in the format "namespace-modname" = "version-constraint"
+[package.dependencies] 
+ResoniteModding-BepisLoader = "1.3.1"
+
+[build]
+icon = "./icon.png"
+readme = "./README.md"
+outdir = "./build"
+
+# Copy the compiled DLL to the plugins folder in the mod package
+[[build.copy]]
+source = "./BrandingEditor/bin/Release/BrandingEditor.dll"
+target = "plugins/BrandingEditor/"
+
+[[build.copy]]
+source = "./Resources"
+target = "plugins/BrandingEditor/Resources"
+
+# Include the PDB file for better debugging support
+[[build.copy]]
+source = "./BrandingEditor/bin/Release/BrandingEditor.pdb"
+target = "plugins/BrandingEditor/"
+
+[[build.copy]]
+source = "./CHANGELOG.md"
+target = "/"
+
+[[build.copy]]
+source = "./LICENSE"
+target = "/"
+
+[publish]
+repository = "https://thunderstore.io"
+communities = ["resonite"]
+
+[publish.categories]
+resonite = [ "mods", "visualtweaks" ] # TODO: Change this to your mod's categories, see https://thunderstore.io/api/experimental/community/resonite/category/ for a list of available categories
