@@ -28,12 +28,12 @@
     <!-- Modding dependencies -->
     <ItemGroup>
         <PackageReference Include="BepInEx.ResonitePluginInfoProps" Version="3.*"/>
-        <PackageReference Include="ResoniteModding.BepInExResoniteShim" Version="0.8.*"/>
+        <PackageReference Include="ResoniteModding.BepInExResoniteShim" Version="0.9.*"/>
     </ItemGroup>
 
     <!-- NuGet fallback stripped game references -->
     <ItemGroup Condition="!Exists('$(GamePath)')">
-        <PackageReference Include="Resonite.GameLibs" Version="2025.*"/>
+        <PackageReference Include="Resonite.GameLibs" Version="*" PrivateAssets="all" />
     </ItemGroup>
 
     <!-- Local game references -->
