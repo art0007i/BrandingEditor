@@ -93,7 +93,7 @@ public class Plugin : BasePlugin
         {
             var iconPath = ProcessPath(IconPath.Value);
             if (File.Exists(iconPath))
-                options.OverrideRendererIcon = iconPath;
+                options.OverrideRendererIcon = IconDescriptor.FromFile(iconPath);
             else
                 Log.LogWarning($"Could not find icon file at {iconPath}! Taskbar icon will not be adjusted.");
 
