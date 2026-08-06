@@ -91,18 +91,25 @@ public class Plugin : BasePlugin
     {
         public static void Prefix(LaunchOptions options)
         {
-            var iconPath = ProcessPath(IconPath.Value);
-            if (File.Exists(iconPath))
-                options.OverrideRendererIcon = IconDescriptor.FromFile(iconPath);
-            else
-                Log.LogWarning($"Could not find icon file at {iconPath}! Taskbar icon will not be adjusted.");
+            try
+            {
+                var iconPath = ProcessPath(IconPath.Value);
+                if (File.Exists(iconPath))
+                    options.OverrideRendererIcon = IconDescriptor.FromFile(iconPath);
+                else
+                    Log.LogWarning($"Could not find icon file at {iconPath}! Taskbar icon will not be adjusted.");
 
-            var splashPath = ProcessPath(SplashPath.Value);
-            if (File.Exists(splashPath))
-                options.OverrideSplashScreen = SplashScreenDescriptor.FromFile(splashPath, LoadingBarOffset.Value, RelativeSize.Value);
-            else
-                Log.LogWarning($"Could not find splash file at {splashPath}! Splash screen will not be adjusted.");
-            
+                var splashPath = ProcessPath(SplashPath.Value);
+                if (File.Exists(splashPath))
+                    options.OverrideSplashScreen =
+                        SplashScreenDescriptor.FromFile(splashPath, LoadingBarOffset.Value, RelativeSize.Value);
+                else
+                    Log.LogWarning($"Could not find splash file at {splashPath}! Splash screen will not be adjusted.");
+            }
+            catch(Exception e)
+            {
+                Log.LogError("Failed to change splash screen / icon! Error: " + e);
+            }
         }
     }
 }
